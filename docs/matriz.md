@@ -7,7 +7,7 @@ Pasos comunes:
 2. Invocar el método.
 3. Comparar el resultado con el esperado.
 
-Se ejecutó el 26/11/2026 con la clase [`MatrizCasosPruebaTest`](../pruebas/MatrizCasosPruebaTest.java).
+Se ejecutó el 27/11/2026 con la clase [`MatrizCasosPruebaTest`](../pruebas/MatrizCasosPruebaTest.java).
 
 Técnicas: PE = partición de equivalencias · VL = valores límite · TD = tabla de decisión · TE = transición de estados.
 
