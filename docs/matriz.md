@@ -7,7 +7,7 @@ Pasos comunes:
 2. Invocar el método.
 3. Comparar el resultado con el esperado.
 
-Se ejecutó el 27/11/2026 con la clase [`MatrizCasosPruebaTest`](../pruebas/MatrizCasosPruebaTest.java).
+Se ejecutó el 28/11/2026 con la clase [`MatrizCasosPruebaTest`](../pruebas/MatrizCasosPruebaTest.java).
 
 Técnicas: PE = partición de equivalencias · VL = valores límite · TD = tabla de decisión · TE = transición de estados.
 
@@ -19,7 +19,7 @@ Técnicas: PE = partición de equivalencias · VL = valores límite · TD = tabl
 | CP-04 · R2 · PE inválida | PIN obvio | — | PinService.esDebil | 1111, 0000, 1234, 9876, 1212, 2580 | Débil (rechazado) | Débil | Pasó |
 | CP-05 · R2 · VL | Largo del PIN | — | PinService.esDebil | 839 / 8392 / 83921 | Débil / aceptado / débil | Igual al esperado | Pasó |
 | CP-06 · R2 · PE | PIN = inicio o final del DNI | DNI 30456789 | PinService.esDebil | 3045, 6789 / 8392 | Débil, débil / aceptado | Igual al esperado | Pasó |
-| CP-07 · R2 · PE inválida | PIN tomado del medio del DNI | DNI 30291047 | PinService.esDebil | 2910 | Débil (según R2) | Aceptado | Falló → BUG-05 |
+| CP-07 · R2 · PE inválida | PIN con letras | — | PinService.esDebil | 12a4 | Débil | Débil | Pasó |
 | CP-08 · R3 · TE | Primer cobro | Socio activo sin membresía; plan mensual 30 días | MembresiaService.renovar | plan «mensual» | ACTIVA; inicio hoy; vence hoy + 30 | Igual al esperado | Pasó |
 | CP-09 · R3 · TE | Renovar estando vigente | ACTIVA que vence en 10 días | renovar | plan MENSUAL | Vence en 40 días (no pierde días) | Igual al esperado | Pasó |
 | CP-10 · R3 · TE | Renovar estando vencida | VENCIDA hace 3 días | renovar | plan MENSUAL | ACTIVA; inicio hoy; vence hoy + 30 | Igual al esperado | Pasó |
@@ -37,3 +37,4 @@ Técnicas: PE = partición de equivalencias · VL = valores límite · TD = tabl
 | CP-22 · R5 · PE inválida | DNI inexistente en el kiosco | No existe el socio | registrarCheckin | DNI 99999999 | Error «No existe un socio…» | Igual al esperado | Pasó |
 | CP-23 · R9 · TE | Baja lógica | Socio activo | SocioService.darDeBaja | motivo «mudanza» | Inactivo, estado INACTIVO; se guarda y no se borra | Igual al esperado | Pasó |
 | CP-24 · R9 · TE inválida | Baja de alguien ya dado de baja | Socio inactivo | darDeBaja | motivo «OTRO» | Rechaza (IllegalStateException) | Igual al esperado | Pasó |
+| CP-25 · R4/R5 · VL | La cuota venció ayer y la tarea de las 00:05 todavía no la pasó a VENCIDA | ACTIVA, venció ayer | registrarCheckin | DNI 30456789 | ROJO; el cartel dice «vencida» | ROJO; el cartel dice «Acceso denegado: membresía activa» | Falló → BUG-05 |

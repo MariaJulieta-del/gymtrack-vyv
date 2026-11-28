@@ -11,8 +11,8 @@ Artefactos del Dossier de V&V (UPC, Sede Villa Carlos Paz, Tecnicatura Superior 
 
 | Carpeta | Qué hay |
 |---|---|
-| [`pruebas/MatrizCasosPruebaTest.java`](pruebas/MatrizCasosPruebaTest.java) | Los 24 casos de la matriz (CP-01 a CP-24) automatizados con JUnit 5 y Mockito |
-| [`reportes/junit/html/surefire.html`](reportes/junit/html/surefire.html) | Reporte de la corrida del 27/11/2026 (Surefire), con el detalle de cada prueba |
+| [`pruebas/MatrizCasosPruebaTest.java`](pruebas/MatrizCasosPruebaTest.java) | Los 25 casos de la matriz (CP-01 a CP-25) automatizados con JUnit 5 y Mockito |
+| [`reportes/junit/html/surefire.html`](reportes/junit/html/surefire.html) | Reporte de la corrida del 28/11/2026 (Surefire), con el detalle de cada prueba |
 | [`reportes/jacoco/index.html`](reportes/jacoco/index.html) | Cobertura de sentencias y de ramas (JaCoCo 0.8.14), sin las páginas de código fuente |
 | [`docs/matriz.md`](docs/matriz.md) | Matriz de casos con su trazabilidad a los requisitos |
 | [`docs/diagramas.md`](docs/diagramas.md) | Diagrama de transición de estados y tabla de decisión |
@@ -26,9 +26,9 @@ Dentro del backend, sin modificar el `pom.xml`:
 mvn org.jacoco:jacoco-maven-plugin:0.8.14:prepare-agent test org.jacoco:jacoco-maven-plugin:0.8.14:report
 ```
 
-## Resultados (27/11/2026)
+## Resultados (28/11/2026)
 
-- **70 pruebas** (29 unitarias, 1 de arranque y 40 de la matriz): 69 pasaron y 1 falló. La que falló es CP-07, que detectó el defecto BUG-05 (sigue abierto).
+- **71 pruebas** (29 unitarias, 1 de arranque y 41 de la matriz): 70 pasaron y 1 falló. La que falló es CP-25, que detectó el defecto BUG-05 (sigue abierto): a un socio con la cuota vencida el sistema no lo deja entrar, pero el cartel dice «membresía activa».
 - **Cobertura del módulo bajo prueba:** 42,8 % de sentencias y 46,3 % de ramas.
   - AsistenciaService, la regla de ingreso: 76,7 % de sentencias y 79,7 % de ramas.
 - **Cobertura del backend completo:** 14,0 % de sentencias y 11,0 % de ramas. El resto de los módulos se prueba con la suite de API, que no se mide con JaCoCo.

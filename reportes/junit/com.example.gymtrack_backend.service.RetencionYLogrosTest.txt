@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.example.gymtrack_backend.service.RetencionYLogrosTest
 -------------------------------------------------------------------------------
-Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in com.example.gymtrack_backend.service.RetencionYLogrosTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in com.example.gymtrack_backend.service.RetencionYLogrosTest

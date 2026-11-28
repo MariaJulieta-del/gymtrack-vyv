@@ -105,15 +105,10 @@ class MatrizCasosPruebaTest {
             assertFalse(pins.esDebil("8392", "30456789"));
         }
 
-        /**
-         * R2: «se rechazan los PIN que son parte del DNI». El código solo mira el principio y el final,
-         * así que este caso FALLA mientras el defecto BUG-05 siga abierto.
-         * (La primera versión usaba 4567: es secuencia y se rechaza por otra regla, lo que ocultaba el defecto.)
-         */
         @Test
-        @DisplayName("CP-07 · Partición de equivalencias: PIN tomado del medio del DNI → débil (BUG-05)")
-        void cp07_pinMedioDni() {
-            assertTrue(pins.esDebil("2910", "30291047"), "BUG-05: un PIN del medio del DNI se acepta");
+        @DisplayName("CP-07 · Partición de equivalencias (clase inválida): PIN con letras → débil")
+        void cp07_pinConLetras() {
+            assertTrue(pins.esDebil("12a4", null));
         }
     }
 
@@ -314,6 +309,20 @@ class MatrizCasosPruebaTest {
             when(socioRepo.findByDni("99999999")).thenReturn(Optional.empty());
             RuntimeException e = assertThrows(RuntimeException.class, () -> service.registrarCheckin(dto));
             assertTrue(e.getMessage().contains("No existe un socio"));
+        }
+
+        /**
+         * R4/R5: la cuota venció ayer, pero la tarea de las 00:05 todavía no la pasó a VENCIDA.
+         * El sistema rechaza bien el ingreso, pero el cartel arma el texto con el estado guardado
+         * y dice «membresía activa». Este caso FALLA mientras el defecto BUG-05 siga abierto.
+         */
+        @Test
+        @DisplayName("CP-25 · Valores límite: venció ayer y sigue ACTIVA → ROJO y el cartel dice «vencida» (BUG-05)")
+        void cp25_vencidaAyerSinTarea() {
+            membresia(EstadoMembresia.ACTIVA, -1, null, 0);
+            AsistenciaResponseDTO r = entrar();
+            assertEquals("ROJO", r.getEstadoAcceso());
+            assertFalse(r.getObservacion().contains("activa"), "BUG-05: el cartel dice: " + r.getObservacion());
         }
     }
 

@@ -67,7 +67,7 @@ GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_
 ,com.example.gymtrack_backend.service,QrIngresoService.CodigoQr,0,12,0,0,0,1,0,1,0,1
 ,com.example.gymtrack_backend.service,EgresoService,157,0,8,0,30,0,15,0,11,0
 ,com.example.gymtrack_backend.service,MaquinaService,218,0,28,0,44,0,24,0,10,0
-,com.example.gymtrack_backend.service,MembresiaVencimientoJob,0,17,1,1,0,5,1,2,0,2
+,com.example.gymtrack_backend.service,MembresiaVencimientoJob,5,12,1,1,1,4,1,2,0,2
 ,com.example.gymtrack_backend.service,RecordatorioCuotaService,315,90,43,11,47,16,26,7,4,2
 ,com.example.gymtrack_backend.service,ReservaService.Ocupacion,12,0,0,0,1,0,1,0,1,0
 ,com.example.gymtrack_backend.service,SocioListadoService.Pagina,21,0,0,0,1,0,1,0,1,0
