@@ -1,0 +1,14 @@
+{
+  "name": "gymtrack-vyv-e2e",
+  "private": true,
+  "description": "Pruebas de sistema de GymTrack con Playwright (demo en vivo de la herramienta CASE)",
+  "scripts": {
+    "test": "playwright test",
+    "ui": "playwright test --ui",
+    "grabar": "playwright codegen http://localhost:5176",
+    "reporte": "playwright show-report reporte-html"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}

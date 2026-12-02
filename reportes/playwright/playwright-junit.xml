@@ -1,0 +1,33 @@
+<testsuites id="" name="" tests="3" failures="0" skipped="0" errors="0" time="16.22848">
+<testsuite name="cobro.spec.ts" timestamp="2026-12-02T14:01:06.206Z" hostname="" tests="1" failures="0" skipped="0" time="5.396" errors="0">
+<testcase name="CP-10 · R3 · cobrar un plan a una membresía vencida la reactiva y lo deja entrar" classname="cobro.spec.ts" time="5.396">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\e2e\test-results\cobro-CP-10-·-R3-·-cobrar--0f1c3-a-reactiva-y-lo-deja-entrar\test-finished-1.png]]
+
+[[ATTACHMENT|..\..\e2e\test-results\cobro-CP-10-·-R3-·-cobrar--0f1c3-a-reactiva-y-lo-deja-entrar\trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="ingreso.spec.ts" timestamp="2026-12-02T14:01:06.206Z" hostname="" tests="2" failures="0" skipped="0" time="6.971" errors="0">
+<testcase name="R5 · Control de ingreso › CP-16 · R5 · ingreso denegado con la membresía vencida (ROJO)" classname="ingreso.spec.ts" time="3.589">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\e2e\test-results\ingreso-R5-·-Control-de-in-ba7aa--la-membresía-vencida-ROJO-\test-finished-1.png]]
+
+[[ATTACHMENT|..\..\e2e\test-results\ingreso-R5-·-Control-de-in-ba7aa--la-membresía-vencida-ROJO-\trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="R5 · Control de ingreso › CP-17 · R5 · ingreso permitido con la membresía vigente (VERDE)" classname="ingreso.spec.ts" time="3.382">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\e2e\test-results\ingreso-R5-·-Control-de-in-9a93d-la-membresía-vigente-VERDE-\test-finished-1.png]]
+
+[[ATTACHMENT|..\..\e2e\test-results\ingreso-R5-·-Control-de-in-9a93d-la-membresía-vigente-VERDE-\trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

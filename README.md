@@ -17,6 +17,8 @@ Artefactos del Dossier de V&V (UPC, Sede Villa Carlos Paz, Tecnicatura Superior 
 | [`docs/matriz.md`](docs/matriz.md) | Matriz de casos con su trazabilidad a los requisitos |
 | [`docs/diagramas.md`](docs/diagramas.md) | Diagrama de transición de estados y tabla de decisión |
 | [`docs/defectos.md`](docs/defectos.md) | Inspección estática (D1 a D6) y fallos BUG-01 a BUG-05 con su cadena causal |
+| [`e2e/`](e2e/LEEME.md) | Pruebas de sistema con Playwright (CP-10, CP-16 y CP-17): un navegador real recorre la web y la API |
+| [`reportes/playwright/`](reportes/playwright/) | Resultado de Playwright en JUnit XML, reporte HTML y trazas paso a paso |
 
 ## Cómo se ejecutó
 
@@ -44,5 +46,6 @@ Las herramientas son independientes y no comparten un repositorio común:
 - **JUnit 5 y Mockito:** ejecución de las pruebas. El resultado queda en archivos XML y TXT.
 - **JaCoCo:** medición de la cobertura. El resultado queda en HTML y CSV.
 - **Git y GitHub:** versionado de los archivos.
+- **Playwright** (pruebas de sistema, para la demo en vivo): un navegador real usa la web y la API juntas, el nivel que las unitarias no cubren (por eso el BUG-02 fue un falso negativo). Deja su resultado en JUnit XML y HTML.
 
 Maven las conecta mediante integraciones puntuales.
